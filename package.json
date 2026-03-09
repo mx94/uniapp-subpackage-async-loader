@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "patch-package-install": "node ./scripts/patch-package-init.js patch-package",
+    "postinstall": "npm run patch-package-install",
+    "test:mp-alipay": "npm run patch-package-install && cross-env NODE_ENV=development UNI_PLATFORM=mp-alipay vue-cli-service uni-build --watch --mode test",
+    "test:mp-weixin": "npm run patch-package-install && cross-env NODE_ENV=development UNI_PLATFORM=mp-weixin vue-cli-service uni-build --watch --mode test",
+    "build-test:mp-alipay": "npm run patch-package-install && cross-env NODE_ENV=production UNI_PLATFORM=mp-alipay vue-cli-service uni-build --mode test",
+    "build-test:mp-weixin": "npm run patch-package-install && cross-env NODE_ENV=production UNI_PLATFORM=mp-weixin vue-cli-service uni-build --mode test"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-shared": "^2.0.0-31920210514002",
+    "@dcloudio/webpack-uni-mp-loader": "^2.0.0-31920210514002",
+    "patch-package": "^8.0.0"
+  }
+}
